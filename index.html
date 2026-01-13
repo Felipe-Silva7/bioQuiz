@@ -1,14 +1,260 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello World</title>
-  <link href='/style.css' rel='stylesheet'>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioQuiz - Desafie seu Conhecimento em Biologia!</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-  <h1>Hello, world!</h1>
-  <button onclick="console.log('hello');">Press me</button>
-  <script defer type="text/javascript" src="/main.js"></script>
+    <!-- Tela Inicial -->
+    <div id="tela-inicial" class="tela">
+        
+        <h1><i class="fas fa-dna"></i> BioQuiz</h1>
+        <p class="p-text">Teste seus conhecimentos em Biologia do 1º ao 3º ano de um jeito divertido!</p>
+        
+        <div class="botoes-principais">
+            <button onclick="abrirTela('tela-materia')" class="btn-iniciar">
+                <i class="fas fa-play-circle"></i> Iniciar Jogo
+            </button>
+            <button onclick="abrirTela('tela-conquistas'); exibirConquistas();" class="btn-conquistas">
+                <i class="fas fa-trophy"></i> Conquistas
+            </button>
+            <button onclick="abrirTela('tela-instrucoes')" class="btn-instrucoes">
+                <i class="fas fa-info-circle"></i> Instruções
+            </button>
+        </div>
+        
+        <div class="creditos">
+            <p><i class="fas fa-code"></i> Desenvolvido por: <strong>Jamine</strong> e <strong>Maria Clara</strong></p>
+            <p class="versao">Versão 2.0 - BioQuiz Educacional</p>
+        </div>
+    </div>
+
+    <!-- Tela de Instruções -->
+    <div id="tela-instrucoes" class="tela" style="display: none;">
+        <h2><i class="fas fa-graduation-cap"></i> Como Jogar</h2>
+        <div class="instrucoes-container">
+            <div class="instrucao-item">
+                <div class="instrucao-icone"><i class="fas fa-book"></i></div>
+                <h3>1. Escolha a Matéria</h3>
+                <p>Selecione entre os temas de Biologia do 1º ao 3º ano do ensino médio.</p>
+            </div>
+            <div class="instrucao-item">
+                <div class="instrucao-icone"><i class="fas fa-chart-line"></i></div>
+                <h3>2. Escolha a Dificuldade</h3>
+                <p>Teste seus conhecimentos no nível Fácil, Médio ou Difícil.</p>
+            </div>
+            <div class="instrucao-item">
+                <div class="instrucao-icone"><i class="fas fa-bolt"></i></div>
+                <h3>3. Use Power-ups</h3>
+                <p>Utilize os power-ups 50/50 e Pular para te ajudar nas questões difíceis.</p>
+            </div>
+            <div class="instrucao-item">
+                <div class="instrucao-icone"><i class="fas fa-medal"></i></div>
+                <h3>4. Conquiste Medalhas</h3>
+                <p>Desbloqueie conquistas especiais conforme avança no jogo.</p>
+            </div>
+        </div>
+        <button onclick="abrirTela('tela-inicial')" class="btn-voltar">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+    </div>
+
+    <!-- Tela de Conquistas -->
+    <div id="tela-conquistas" class="tela" style="display: none;">
+        <h2><i class="fas fa-trophy"></i> Suas Conquistas</h2>
+        <div id="conquistas-grid"></div>
+        <button onclick="abrirTela('tela-inicial')" class="btn-voltar">
+            <i class="fas fa-arrow-left"></i> Voltar ao Início
+        </button>
+    </div>
+
+    <!-- Tela de Seleção de Matéria -->
+    <div id="tela-materia" class="tela" style="display: none;">
+        <h2><i class="fas fa-book-open"></i> Escolha a Matéria</h2>
+        <p class="subtitulo">Biologia do 1º ao 3º ano do Ensino Médio</p>
+        
+        <div class="opcoes-grid">
+            <button onclick="selecionarMateria('Biologia Celular')" class="btn-materia celular">
+                <i class="fas fa-microscope"></i>
+                <span>Biologia Celular</span>
+                <small>1º ano</small>
+            </button>
+            
+            <button onclick="selecionarMateria('Genética')" class="btn-materia genetica">
+                <i class="fas fa-dna"></i>
+                <span>Genética</span>
+                <small>2º ano</small>
+            </button>
+            
+            <button onclick="selecionarMateria('Ecologia')" class="btn-materia ecologia">
+                <i class="fas fa-leaf"></i>
+                <span>Ecologia</span>
+                <small>3º ano</small>
+            </button>
+            
+            <button onclick="selecionarMateria('Fisiologia Humana')" class="btn-materia fisiologia">
+                <i class="fas fa-heartbeat"></i>
+                <span>Fisiologia Humana</span>
+                <small>2º e 3º ano</small>
+            </button>
+            
+            <button onclick="selecionarMateria('Evolução')" class="btn-materia evolucao">
+                <i class="fas fa-history"></i>
+                <span>Evolução</span>
+                <small>3º ano</small>
+            </button>
+            
+            <button onclick="selecionarMateria('Microbiologia')" class="btn-materia microbiologia">
+                <i class="fas fa-bacteria"></i>
+                <span>Microbiologia</span>
+                <small>2º ano</small>
+            </button>
+        </div>
+        
+        <button onclick="abrirTela('tela-inicial')" class="btn-voltar">
+            <i class="fas fa-arrow-left"></i> Voltar
+        </button>
+    </div>
+
+    <!-- Tela de Seleção de Dificuldade -->
+    <div id="tela-dificuldade" class="tela" style="display: none;">
+        <h2><i class="fas fa-chart-line"></i> Escolha a Dificuldade</h2>
+        <p class="subtitulo">Matéria selecionada: <span id="materia-selecionada">Biologia Celular</span></p>
+        
+        <div class="opcoes-dificuldade">
+            <button onclick="iniciarJogo('Fácil')" class="btn-dificuldade facil">
+                <i class="fas fa-seedling"></i>
+                <span>Fácil</span>
+                <small>10 questões básicas</small>
+            </button>
+            
+            <button onclick="iniciarJogo('Médio')" class="btn-dificuldade medio">
+                <i class="fas fa-tree"></i>
+                <span>Médio</span>
+                <small>15 questões intermediárias</small>
+            </button>
+            
+            <button onclick="iniciarJogo('Difícil')" class="btn-dificuldade dificil">
+                <i class="fas fa-mountain"></i>
+                <span>Difícil</span>
+                <small>20 questões avançadas</small>
+            </button>
+        </div>
+        
+        <button onclick="abrirTela('tela-materia')" class="btn-voltar">
+            <i class="fas fa-arrow-left"></i> Escolher outra matéria
+        </button>
+    </div>
+
+    <!-- Tela do Quiz -->
+    <div id="tela-quiz" class="tela" style="display: none;">
+        <div id="quiz-header">
+            <div class="quiz-info">
+                <span id="materia-atual" class="badge materia-badge">Biologia Celular</span>
+                <span id="dificuldade-atual" class="badge dificuldade-badge">Fácil</span>
+            </div>
+            <div class="quiz-stats">
+                <span id="pontuacao" class="stat"><i class="fas fa-star"></i> Pontos: 0</span>
+                <span id="timer" class="stat timer"><i class="fas fa-clock"></i> Tempo: 30s</span>
+                <span id="contador-perguntas" class="stat"><i class="fas fa-question-circle"></i> Questão: 1/10</span>
+            </div>
+        </div>
+        
+        <div id="pergunta-container">
+            <div id="pergunta"></div>
+        </div>
+        
+        <div id="opcoes-resposta" class="opcoes-quiz"></div>
+        
+        <div id="power-ups">
+            <button id="powerup-5050" onclick="usarPowerUp('5050')" class="btn-powerup">
+                <i class="fas fa-adjust"></i> 50/50
+                <span class="powerup-contador" id="contador-5050">2</span>
+            </button>
+            <button id="powerup-pular" onclick="usarPowerUp('pular')" class="btn-powerup">
+                <i class="fas fa-forward"></i> Pular
+                <span class="powerup-contador" id="contador-pular">3</span>
+            </button>
+            <button id="powerup-tempo" onclick="usarPowerUp('tempo')" class="btn-powerup">
+                <i class="fas fa-hourglass-half"></i> +15s
+                <span class="powerup-contador" id="contador-tempo">1</span>
+            </button>
+        </div>
+        
+        <div class="quiz-footer">
+            <button onclick="confirmarSaida()" class="btn-sair">
+                <i class="fas fa-sign-out-alt"></i> Sair do Quiz
+            </button>
+        </div>
+    </div>
+
+    <!-- Tela Final -->
+    <div id="tela-final" class="tela" style="display: none;">
+        <h2><i class="fas fa-flag-checkered"></i> Fim de Jogo!</h2>
+        
+        <div id="resultado-container">
+            <div class="resultado-item">
+                <i class="fas fa-trophy resultado-icone"></i>
+                <div class="resultado-texto">
+                    <h3>Pontuação Final</h3>
+                    <p id="pontuacao-final" class="pontuacao-numero">0 pontos</p>
+                </div>
+            </div>
+            
+            <div class="resultado-item">
+                <i class="fas fa-check-circle resultado-icone"></i>
+                <div class="resultado-texto">
+                    <h3>Questões Acertadas</h3>
+                    <p id="acertos-final">0/10</p>
+                </div>
+            </div>
+            
+            <div class="resultado-item">
+                <i class="fas fa-medal resultado-icone"></i>
+                <div class="resultado-texto">
+                    <h3>Desempenho</h3>
+                    <p id="desempenho-final">Iniciante</p>
+                </div>
+            </div>
+        </div>
+        
+        <div id="mascote-progresso">
+            <div class="mascote-container">
+                <div class="mascote" id="mascote-animado">🧬</div>
+                <div class="mascote-mensagem" id="mascote-mensagem">Vamos começar!</div>
+            </div>
+            <div class="progresso-container">
+                <div class="progresso-info">
+                    <span>Progresso de Aprendizado</span>
+                    <span id="porcentagem-progresso">0%</span>
+                </div>
+                <div class="barra-progresso-container">
+                    <div id="barra-progresso"></div>
+                </div>
+                <div class="progresso-labels">
+                    <span>Iniciante</span>
+                    <span>Expert</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="botoes-finais">
+            <button onclick="abrirTela('tela-inicial')" class="btn-jogar-novamente">
+                <i class="fas fa-redo"></i> Jogar Novamente
+            </button>
+            <button onclick="abrirTela('tela-conquistas'); exibirConquistas();" class="btn-ver-conquistas">
+                <i class="fas fa-medal"></i> Ver Conquistas
+            </button>
+        </div>
+        
+        <div class="creditos-final">
+            <p>BioQuiz - Desenvolvido por <strong>Jamine</strong> e <strong>Maria Clara</strong></p>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
 </body>
 </html>
